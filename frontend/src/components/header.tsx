@@ -1,23 +1,28 @@
 const Header = () => {
     return (
-        <header>
-            <h1 className="header-title">Castillo Prints</h1>
-            <nav className="nav-bar">
-                <div className="nav-links">
-                    <a href="">Home</a>
-                    <a href="">Products</a>
-                    <a href="">About</a>
-                    <a href="">Contact</a>
-                </div>
-                <div className="nav-cart">
-                    <a href="">Cart</a>
-                </div>
-                <div className="nav-user">
-                    <a href="">Login</a>
-                    <a href="">Register</a>
-                </div>
-            </nav>
-        </header>
+      <header className="site-header">
+        <nav className="nav-bar">
+          <a href="/" className="header-title">Castillo Prints</a>
+  
+          <div className="nav-links">
+            <a href="/">Home</a>
+            <a href="/products">Products</a>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+          </div>
+  
+          <div className="nav-actions">
+            <div className="nav-cart">
+              <a href="/cart">Cart</a>
+            </div>
+            <div className="nav-user">
+              <a href="/login">Login</a>
+              <a href="/register">Register</a>
+            </div>
+          </div>
+        </nav>
+      </header>
     );
-}
-export default Header;
+  };
+  
+  export default Header;
