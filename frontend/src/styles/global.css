@@ -1,0 +1,130 @@
+/* =========================================
+   1. DESIGN TOKENS (Theme Variables)
+   ========================================= */
+   :root {
+    /* Bright Base Surfaces */
+    --bg-page: #fdfcfa;
+    --bg-surface: #ffffff;
+    --bg-surface-muted: #f0f4ff;
+    --text-primary: #1a1f36;
+    --text-secondary: #4f5b76;
+    --border-subtle: #e2e8f0;
+  
+    /* Vibrant 3D-Print Accents */
+    --accent: #ff5722;          /* Bright Coral / Orange */
+    --accent-hover: #e64a19;
+    --accent-secondary: #00b4d8; /* Bright Cyan */
+    --accent-highlight: #ffb703; /* Sunny Yellow */
+    --accent-text: #ffffff;
+  
+    /* Layout & Effects */
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-pill: 999px;
+    --shadow-header: 0 4px 20px rgba(26, 31, 54, 0.08);
+    --transition: 0.2s ease;
+  }
+  
+  /* Optional: Precision Workshop (Dark Theme) — uncomment to test
+  :root {
+    --bg-page: #121214;
+    --bg-surface: #1c1c20;
+    --bg-surface-muted: #27272c;
+    --text-primary: #f4f4f5;
+    --text-secondary: #a1a1aa;
+    --border-subtle: #2e2e34;
+    --accent: #f97316;
+    --accent-hover: #ea580c;
+    --accent-text: #121214;
+    --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+  */
+  
+  /* =========================================
+     2. RESET & BASE STYLES
+     ========================================= */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+  
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  img,
+  picture,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+  
+  a {
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--transition);
+  }
+  
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+  
+  /* =========================================
+     3. REUSABLE LAYOUT & TYPOGRAPHY
+     ========================================= */
+  .container {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  
+  .section {
+    padding: 4rem 0;
+  }
+  
+  h1, h2, h3, h4 {
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+  
+  .price,
+  .spec-label {
+    font-family: var(--font-mono);
+  }
+  
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--accent);
+    color: var(--accent-text);
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--transition), transform var(--transition);
+  }
+  
+  .btn-primary:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-1px);
+  }
