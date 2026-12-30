@@ -1,0 +1,266 @@
+/* ============================================================================
+   Shop — shared page header, sticky filter toolbar, catalog grid, empty state
+   ========================================================================== */
+
+   .page-head {
+    position: relative;
+    overflow: clip;
+    padding-block: clamp(26px, 4vw, 50px) clamp(34px, 4.6vw, 62px);
+    border-bottom: 1px solid rgba(23, 19, 15, 0.08);
+  }
+  
+  .page-head__bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(46% 76% at 88% 0%, rgba(242, 179, 61, 0.28), transparent 70%),
+      radial-gradient(42% 64% at 2% 12%, rgba(225, 85, 43, 0.12), transparent 72%),
+      radial-gradient(36% 56% at 62% 100%, rgba(47, 163, 124, 0.1), transparent 72%);
+  }
+  
+  .page-head__inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+  
+  .crumbs {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.63rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  
+  .crumbs a {
+    transition: color 0.2s var(--ease);
+  }
+  
+  .crumbs a:hover {
+    color: var(--ember);
+  }
+  
+  .crumbs span[aria-hidden="true"] {
+    opacity: 0.45;
+  }
+  
+  .crumbs [aria-current="page"] {
+    color: var(--ink-2);
+  }
+  
+  .page-head__title {
+    max-width: 20ch;
+    font-size: clamp(2.25rem, 4.7vw, 3.85rem);
+    letter-spacing: -0.032em;
+  }
+  
+  .page-head__intro {
+    max-width: 58ch;
+    font-size: clamp(1rem, 1.2vw, 1.1rem);
+    line-height: 1.68;
+    color: var(--muted);
+  }
+  
+  .page-head__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  
+  .page-head__facts li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(255, 253, 248, 0.72);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+  
+  .page-head__facts svg {
+    color: var(--ember);
+    flex-shrink: 0;
+  }
+  
+  /* ---------------------------------------------------------------- catalog */
+  
+  .shop {
+    padding-block: clamp(20px, 3vw, 34px) clamp(56px, 7vw, 100px);
+  }
+  
+  .shop__toolbar {
+    position: sticky;
+    top: calc(var(--header-h) - 1px);
+    z-index: 20;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-inline: calc(-1 * clamp(8px, 1vw, 16px));
+    padding: 0.85rem clamp(8px, 1vw, 16px);
+    background: rgba(247, 242, 232, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(23, 19, 15, 0.06);
+  }
+  
+  .select {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--muted);
+  }
+  
+  .select__label {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  
+  .select__control {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  
+  .select__control select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 0.58rem 2.3rem 0.58rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: border-color 0.2s var(--ease);
+  }
+  
+  .select__control select:hover {
+    border-color: var(--line-strong);
+  }
+  
+  .select__control svg {
+    position: absolute;
+    right: 0.8rem;
+    pointer-events: none;
+    color: var(--muted);
+  }
+  
+  .shop__count {
+    margin: 1.1rem 0 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.63rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  
+  .shop__help {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-top: clamp(40px, 5vw, 76px);
+    padding: clamp(1.5rem, 3vw, 2.6rem);
+    border: 1px solid rgba(23, 19, 15, 0.08);
+    border-radius: 28px;
+    background: var(--paper);
+    box-shadow: 0 38px 72px -58px rgba(23, 19, 15, 0.65);
+  }
+  
+  .shop__help > div {
+    max-width: 62ch;
+  }
+  
+  .shop__help h2 {
+    margin: 0.7rem 0 0.55rem;
+    font-size: clamp(1.5rem, 2.4vw, 2.05rem);
+  }
+  
+  .shop__help p {
+    font-size: 0.96rem;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+  
+  /* ------------------------------------------------------------- empty state */
+  
+  .empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    padding: clamp(2.4rem, 5vw, 4rem);
+    border: 1px dashed var(--line-strong);
+    border-radius: 26px;
+    background: rgba(255, 253, 248, 0.6);
+    text-align: center;
+  }
+  
+  .empty__ico {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: var(--sand);
+    color: var(--ink-2);
+  }
+  
+  .empty h2 {
+    font-size: 1.7rem;
+  }
+  
+  .empty p {
+    max-width: 46ch;
+    margin-bottom: 0.5rem;
+    color: var(--muted);
+  }
+  
+  @media (max-width: 700px) {
+    .shop__toolbar {
+      position: static;
+      margin-inline: 0;
+      padding-inline: 0;
+      border-bottom: 0;
+      background: none;
+      backdrop-filter: none;
+    }
+  
+    .shop__toolbar .chips {
+      flex-wrap: nowrap;
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 0.35rem;
+      scrollbar-width: none;
+    }
+  
+    .shop__toolbar .chips::-webkit-scrollbar {
+      display: none;
+    }
+  
+    .chip {
+      flex-shrink: 0;
+    }
+  }
+  
