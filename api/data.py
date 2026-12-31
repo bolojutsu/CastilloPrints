@@ -1,0 +1,6 @@
+PRODUCTS = []
+USERS = {}
+ORDERS = []
+CUSTOM_ORDERS = []
+MESSAGES = []
+NEWSLETTER = set()
