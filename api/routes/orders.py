@@ -4,7 +4,7 @@ from config import (
     EMAIL_RE,
     FREE_SHIPPING_THRESHOLD,
     SHIPPING_FLAT,
-    bad_requests,
+    bad_request,
     make_ref,
 )
 from data import CUSTOM_ORDERS, ORDERS, PRODUCTS
@@ -16,6 +16,7 @@ orders_bp = Blueprint("orders", __name__, url_prefix="/api")
 def create_order():
     data = request.get_json(silent=True) or {}
     lines = data.get("lines")
+
     if not isinstance(lines, list) or len(lines) == 0:
         return bad_request("Order must include at least one line item.", "lines")
 
@@ -36,15 +37,14 @@ def create_order():
 
         line_total = round(product["price"] * qty, 2)
         subtotal += line_total
-        verified_lines.append(
-            {
-                "productId": product_id,
-                "color": color,
-                "qty": qty,
-                "unitPrice": product["price"],
-                "lineTotal": line_total,
-            }
-        )
+        verified_lines.append({
+            "productId": product_id,
+            "color": color,
+            "qty": qty,
+            "unitPrice": product["price"],
+            "lineTotal": line_total,
+        })
+
     subtotal = round(subtotal, 2)
     shipping = 0.0 if subtotal >= FREE_SHIPPING_THRESHOLD else SHIPPING_FLAT
     total = round(subtotal + shipping, 2)
@@ -59,25 +59,21 @@ def create_order():
         "createdAt": datetime.now(timezone.utc).isoformat(),
     }
     ORDERS.append(order)
-    return (
-        jsonify(
-            {
-                "id": order["id"],
-                "status": order["status"],
-                "subtotal": subtotal,
-                "shipping": shipping,
-                "total": total,
-            }
-        ),
-        201,
-    )
+
+    return jsonify({
+        "id": order["id"],
+        "status": order["status"],
+        "subtotal": subtotal,
+        "shipping": shipping,
+        "total": total,
+    }), 201
 
 
 @orders_bp.post("/custom-orders")
 def submit_custom_order():
-    date = request.get_json(silent=True) or {}
+    data = request.get_json(silent=True) or {}
     name = (data.get("name") or "").strip()
-    email = (data.get("email") or "").strip()
+    email = (data.get("email") or "").strip().lower()
     idea = (data.get("idea") or "").strip()
 
     if len(name) < 2:
@@ -85,9 +81,7 @@ def submit_custom_order():
     if not EMAIL_RE.match(email):
         return bad_request("Please provide a valid email address.", "email")
     if len(idea) < 12:
-        return bad_request(
-            "Please describe your idea (at least 12 characters).", "idea"
-        )
+        return bad_request("Please describe your idea (at least 12 characters).", "idea")
 
     record = {
         "id": make_ref("CP"),
@@ -101,4 +95,5 @@ def submit_custom_order():
         "createdAt": datetime.now(timezone.utc).isoformat(),
     }
     CUSTOM_ORDERS.append(record)
-    return jsonify({"id": record["id"], "status": record["status"]}), 200
+
+    return jsonify({"id": record["id"], "status": record["status"]}), 201

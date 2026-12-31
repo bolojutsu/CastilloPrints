@@ -11,7 +11,7 @@ def make_ref(prefix="CP"):
     return f"{prefix}-{secrets.token_hex(3).upper()}"
 
 
-def bad_requests(message, field=None):
+def bad_request(message, field=None):
     payload = {"error": message}
     if field:
         payload["field"] = field

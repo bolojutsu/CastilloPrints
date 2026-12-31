@@ -1,7 +1,7 @@
 import secrets
 from flask import Blueprint, jsonify, request
 from werkzeug.security import check_password_hash, generate_password_hash
-from config import EMAIL_RE, bad_requests
+from config import EMAIL_RE, bad_request
 from data import USERS
 
 auth_bp = Blueprint("auth", __name__, url_prefix="/api/auth")
@@ -27,15 +27,10 @@ def register():
         "password_hash": generate_password_hash(password),
     }
 
-    return (
-        jsonify(
-            {
-                "token": secrets.token_urlsafe(32),
-                "user": {"name": name, "email": email},
-            }
-        ),
-        200,
-    )
+    return jsonify({
+        "token": secrets.token_urlsafe(32),
+        "user": {"name": name, "email": email},
+    }), 201
 
 
 @auth_bp.post("/login")
@@ -48,12 +43,7 @@ def login():
     if not user or not check_password_hash(user["password_hash"], password):
         return jsonify({"error": "Invalid email or password."}), 401
 
-    return (
-        jsonify(
-            {
-                "token": secrets.token_urlsafe(32),
-                "user": {"name": user["name"], "email": user["email"]},
-            }
-        ),
-        200,
-    )
+    return jsonify({
+        "token": secrets.token_urlsafe(32),
+        "user": {"name": user["name"], "email": user["email"]},
+    }), 200

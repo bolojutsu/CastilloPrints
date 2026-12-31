@@ -16,17 +16,13 @@ def create_app():
         "http://127.0.0.1:5173",
         "http://localhost:3000",
     ]
-    frontend_url = os.environ.get("FRONTEND_URL")
+    frontend_url = os.environ.get("frontend_url")
     if frontend_url:
         allowed_origins.append(frontend_url.rstrip("/"))
         if frontend_url.startswith("https://www."):
-            allowed_origins.append(
-                frontend_url.replace("https://www.", "https://", 1).rstrip("/")
-            )
+            allowed_origins.append(frontend_url.replace("https://www.", "https://", 1).rstrip("/"))
         elif frontend_url.startswith("https://"):
-            allowed_origins.append(
-                frontend_url.replace("https://", "https://www.", 1).rstrip("/")
-            )
+            allowed_origins.append(frontend_url.replace("https://", "https://www.", 1).rstrip("/"))
 
     CORS(app, resources={r"/api/*": {"origins": allowed_origins}})
 

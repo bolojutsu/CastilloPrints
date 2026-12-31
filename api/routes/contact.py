@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 from flask import Blueprint, jsonify, request
-from config import EMAIL_RE, bad_requests, make_ref
+from config import EMAIL_RE, bad_request, make_ref
 from data import MESSAGES, NEWSLETTER
 
 contact_bp = Blueprint("contact", __name__, url_prefix="/api")
@@ -31,6 +31,7 @@ def send_message():
         "createdAt": datetime.now(timezone.utc).isoformat(),
     }
     MESSAGES.append(record)
+
     return jsonify({"id": record["id"], "status": record["status"]}), 201
 
 
